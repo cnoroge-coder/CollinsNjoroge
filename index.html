@@ -155,12 +155,11 @@
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             
-            <!-- Red Team Lab Write-up -->
             <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-6 flex flex-col justify-between hover:border-slate-700 transition-colors group">
                 <div>
                     <div class="flex justify-between items-start mb-4">
                         <h3 class="text-lg font-bold text-slate-200 group-hover:text-cyan-400 transition-colors">Basic Pentesting — TryHackMe</h3>
-                        <span class="text-xs font-medium text-cyan-400 bg-cyan-950/50 border border-cyan-900/50 px-2 py-0.5 rounded-full">Offensive Lab</span>
+                        <span class="text-xs font-medium text-cyan-400 bg-cyan-950/50 border border-cyan-900/50 px-2 py-0.5 rounded-full">Walkthrough</span>
                     </div>
                     <p class="text-slate-400 text-sm leading-relaxed mb-4">
                         End-to-end security assessment covering SMB enumeration, web path brute-forcing, targeted SSH authentication cracking, and Linux user privilege escalation via RSA key extraction.
@@ -189,34 +188,34 @@
                 </div>
             </div>
 
-            <!-- Blue Team Lab Write-up -->
+            <!-- Blue Lab (TryHackMe - Blue) -->
             <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-6 flex flex-col justify-between hover:border-slate-700 transition-colors group">
                 <div>
                     <div class="flex justify-between items-start mb-4">
-                        <h3 class="text-lg font-bold text-slate-200 group-hover:text-cyan-400 transition-colors">Blue Team Investigation — SOC Operations</h3>
-                        <span class="text-xs font-medium text-cyan-400 bg-cyan-950/50 border border-cyan-900/50 px-2 py-0.5 rounded-full">Defensive Lab</span>
+                        <h3 class="text-lg font-bold text-slate-200 group-hover:text-cyan-400 transition-colors">Blue — TryHackMe</h3>
+                        <span class="text-xs font-medium text-cyan-400 bg-cyan-950/50 border border-cyan-900/50 px-2 py-0.5 rounded-full">Walkthrough</span>
                     </div>
                     <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                        Comprehensive incident response and log analysis investigation reconstructing an enterprise web server compromise, malicious payload extraction, and command-and-control (C2) tracing.
+                        Exploitation of an unpatched Windows machine vulnerable to EternalBlue (MS17-010), demonstrating initial access, privilege escalation, hash dumping, and post-exploitation persistence.
                     </p>
                     <ul class="text-slate-400 text-xs space-y-1.5 list-disc pl-4 mb-6">
-                        <li>Analyzed Apache access logs and Wireshark PCAPs to isolate malicious HTTP POST requests and web shell uploads.</li>
-                        <li>Correlated Windows Event Logs (Sysmon) to detect adversary persistence via unauthorized cron jobs and registry modifications.</li>
-                        <li>Mapped attack vectors directly to the MITRE ATT&CK framework and drafted remediation strategies to mitigate re-exploitation.</li>
+                        <li>Scanned target system using <code class="text-cyan-300 font-mono">Nmap</code> scripts to identify open SMB ports and verify MS17-010 vulnerability status.</li>
+                        <li>Gained SYSTEM privilege using Metasploit's <code class="text-cyan-300 font-mono">ms17_010_eternalblue</code> exploit module and upgraded shell to Meterpreter.</li>
+                        <li>Extracted SAM database hashes via <code class="text-cyan-300 font-mono">hashdump</code> and systematically retrieved user, system, and root flags across the system.</li>
                     </ul>
                 </div>
                 <div>
                     <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 mb-6">
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Wireshark</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Sysmon</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Log Analysis</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">MITRE ATT&CK</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Nmap</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Metasploit</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">EternalBlue</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">PrivEsc</span>
                     </div>
                     <div class="flex flex-wrap gap-x-4 gap-y-2 pt-3 border-t border-slate-800/60">
-                        <a href="./writeups/blue-team-lab.pdf" download="Blue_Team_Lab_Writeup.pdf" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+                        <a href="./writeups/blue-room.pdf" download="Blue_Room_Writeup.pdf" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
                             <i data-lucide="download" class="w-3.5 h-3.5"></i> Download PDF
                         </a>
-                        <a href="https://tryhackme.com/r/room/blueteamlabs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors">
+                        <a href="https://tryhackme.com/room/blue" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors">
                             <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Target Room
                         </a>
                     </div>
