@@ -1,327 +1,409 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Collins Njoroge | Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collins Njoroge | Cybersecurity &amp; Software Portfolio</title>
+  <meta name="description" content="Portfolio of Collins Njoroge — BSc. Computer Science Graduate, Security Analyst & Ethical Hacker (CEH | CCNA | SOC)." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#09090b',
+            card: '#111114',
+            cardHover: '#16161a',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090b;
+      color: #e4e4e7;
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
+<body class="bg-canvas text-zinc-200 antialiased selection:bg-emerald-500/25 selection:text-emerald-200">
 
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800">
-        <nav class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="#" class="font-mono text-xl font-bold tracking-tight text-cyan-400">&lt;CN /&gt;</a>
-            <div class="flex gap-6 text-sm font-medium text-slate-400">
-                <a href="#experience" class="hover:text-cyan-400 transition-colors">Experience</a>
-                <a href="#projects" class="hover:text-cyan-400 transition-colors">Projects</a>
-                <a href="#writeups" class="hover:text-cyan-400 transition-colors">Write-ups</a>
-                <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a>
-                <a href="#certifications" class="hover:text-cyan-400 transition-colors">Certifications</a>
-            </div>
-        </nav>
-    </header>
+  <!-- Toast Notification for Clipboard Copy -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-xs font-medium text-emerald-400 shadow-lg">
+    <span id="toast-message">Email copied to clipboard</span>
+  </div>
 
-    <section class="max-w-5xl mx-auto px-4 pt-20 pb-16 md:pt-32 md:pb-24 flex flex-col gap-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 text-xs font-medium text-cyan-400 bg-cyan-950/50 rounded-full border border-cyan-800/50 w-fit">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-            Open to ICT & Network Security Roles
-        </div>
-        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-slate-100 via-slate-200 to-slate-400 bg-clip-text text-transparent">
-            Hi, I'm Collins Njoroge 👋
-        </h1>
-        <p class="text-lg md:text-xl text-slate-400 max-w-3xl leading-relaxed">
-            Computer Science graduate from Dedan Kimathi University of Technology with hands-on experience in network operations, incident management, and IT support. I specialize in building custom security monitoring solutions, log analysis, and configuring secure network infrastructures while actively completing my CCNA.
+  <!-- Minimal Sticky Navbar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-canvas/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-5 py-4 sm:px-8">
+      <a href="#top" class="text-base font-bold tracking-tight text-white hover:text-emerald-400 transition">
+        Collins Njoroge
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden sm:flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#projects" class="hover:text-white transition">Projects</a>
+        <a href="#experience" class="hover:text-white transition">Experience</a>
+        <a href="#skills" class="hover:text-white transition">Skills</a>
+        <a href="#education" class="hover:text-white transition">Education</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        class="sm:hidden rounded-lg border border-zinc-800 bg-card p-2 text-zinc-300 hover:text-white transition"
+      >
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden sm:hidden border-t border-zinc-800/80 bg-card px-5 py-3 space-y-2 text-sm text-zinc-300">
+      <a href="#projects" class="mobile-link block py-1.5 hover:text-white">Projects</a>
+      <a href="#experience" class="mobile-link block py-1.5 hover:text-white">Experience</a>
+      <a href="#skills" class="mobile-link block py-1.5 hover:text-white">Skills</a>
+      <a href="#education" class="mobile-link block py-1.5 hover:text-white">Education</a>
+      <a href="#contact" class="mobile-link block py-1.5 hover:text-white">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Single-Column Container -->
+  <main id="top" class="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20 space-y-20">
+
+    <!-- 1. Hero / Intro Section -->
+    <section class="space-y-6">
+      <div class="space-y-3">
+        <p class="text-sm font-medium text-emerald-400">
+          CEH &bull; CCNA &bull; SOC
         </p>
-        <div class="flex flex-wrap gap-4 pt-4">
-            <a href="mailto:cnoroge@gmail.com" class="inline-flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-5 py-2.5 rounded-lg transition-all transform hover:-translate-y-0.5 shadow-lg shadow-cyan-500/10">
-                <i data-lucide="mail" class="w-4 h-4"></i> Contact Me
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+          Collins Njoroge
+        </h1>
+        <p class="text-lg sm:text-xl font-medium text-zinc-300">
+          BSc. Computer Science Graduate | Security Analyst &amp; Ethical Hacker
+        </p>
+      </div>
+
+      <!-- Concise 3-Sentence Professional Summary -->
+      <p class="max-w-3xl text-base leading-relaxed text-zinc-400">
+        I am a Computer Science graduate with a strong foundation in network security, databases, and computer security. I have hands-on experience applying programming and problem-solving skills to develop reliable, maintainable software solutions and secure enterprise networks. Detail-oriented and analytical, I bring a practical approach to learning new technologies and resolving technical challenges.
+      </p>
+
+      <!-- Direct Working CTA Buttons -->
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a
+          href="https://github.com/cnoroge-coder/hidps-backend"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition"
+        >
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/collins-njoroge-njenga/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-card px-4 py-2.5 text-sm font-medium text-zinc-200 hover:border-zinc-700 hover:bg-cardHover hover:text-white transition"
+        >
+          <svg class="h-4 w-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a
+          href="mailto:cnoroge@gmail.com"
+          class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-card px-4 py-2.5 text-sm font-medium text-zinc-200 hover:border-zinc-700 hover:bg-cardHover hover:text-white transition"
+        >
+          <svg class="h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>cnoroge@gmail.com</span>
+        </a>
+
+        <a
+          href="tel:+254727615408"
+          class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-card px-4 py-2.5 text-sm font-medium text-zinc-200 hover:border-zinc-700 hover:bg-cardHover hover:text-white transition"
+        >
+          <svg class="h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>+254 727 615408</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. Featured Project -->
+    <section id="projects" class="space-y-6 pt-4 border-t border-zinc-800/80">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-white">Featured Project</h2>
+        <p class="text-sm text-zinc-400 mt-1">Security engineering &amp; backend architecture</p>
+      </div>
+
+      <article class="rounded-2xl border border-zinc-800 bg-card p-6 sm:p-8 space-y-5 hover:border-zinc-700 transition">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-wider text-emerald-400">
+              Intrusion Detection System for Linux Servers
+            </p>
+            <h3 class="text-xl font-bold text-white mt-1">
+              Host Intrusion Detection &amp; Prevention System (HIDPS)
+            </h3>
+          </div>
+          <span class="text-xs font-medium text-zinc-400 shrink-0">
+            JAN 2026 &ndash; MAY 2026
+          </span>
+        </div>
+
+        <p class="text-sm sm:text-base leading-relaxed text-zinc-300">
+          Designed and built a Node.js-based backend for a distributed security platform featuring real-time log ingestion over WebSockets, automated security alert processing, and an independent agent designed to run on Linux servers with Supabase as the database.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <!-- Tech Tags -->
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1 text-xs font-medium text-zinc-300">Node.js</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1 text-xs font-medium text-zinc-300">WebSockets</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1 text-xs font-medium text-zinc-300">Linux</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1 text-xs font-medium text-zinc-300">Supabase</span>
+          </div>
+
+          <!-- GitHub Link Button -->
+          <a
+            href="https://github.com/cnoroge-coder/hidps-backend"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs sm:text-sm font-semibold text-emerald-300 hover:bg-emerald-500 hover:text-zinc-950 transition"
+          >
+            <span>View Project on GitHub</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Experience -->
+    <section id="experience" class="space-y-6 pt-4 border-t border-zinc-800/80">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-white">Experience</h2>
+        <p class="text-sm text-zinc-400 mt-1">Security operations, IT infrastructure &amp; automation</p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Role 1: KIPI -->
+        <div class="rounded-2xl border border-zinc-800 bg-card p-6 space-y-3 hover:border-zinc-700 transition">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <div>
+              <h3 class="text-lg font-semibold text-white">Intern</h3>
+              <p class="text-sm font-medium text-emerald-400">Kenya Industrial Property Institute (KIPI)</p>
+            </div>
+            <span class="text-xs font-medium text-zinc-400">SEP 2026 &ndash; SEP 2027</span>
+          </div>
+          <ul class="list-disc list-inside space-y-1.5 text-sm text-zinc-300 leading-relaxed">
+            <li>Building scripts to automate uploads, sorting, and verification of trademarks.</li>
+            <li>Assisting IT staff in troubleshooting general software and hardware issues.</li>
+          </ul>
+        </div>
+
+        <!-- Role 2: Media Council of Kenya -->
+        <div class="rounded-2xl border border-zinc-800 bg-card p-6 space-y-3 hover:border-zinc-700 transition">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <div>
+              <h3 class="text-lg font-semibold text-white">IT Attachee</h3>
+              <p class="text-sm font-medium text-emerald-400">Media Council of Kenya (MCK)</p>
+            </div>
+            <span class="text-xs font-medium text-zinc-400">FEB 2025 &ndash; APRIL 2025</span>
+          </div>
+          <ul class="list-disc list-inside space-y-1.5 text-sm text-zinc-300 leading-relaxed">
+            <li>Delivered technical support for software and hardware issues.</li>
+            <li>Scanned and pentested the company network to ensure network security.</li>
+            <li>Provided remote support to work-from-home employees.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Skills & Tools -->
+    <section id="skills" class="space-y-6 pt-4 border-t border-zinc-800/80">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-white">Skills &amp; Tools</h2>
+        <p class="text-sm text-zinc-400 mt-1">Core security domains and technical platforms</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Core Skills Card -->
+        <div class="rounded-2xl border border-zinc-800 bg-card p-6 space-y-4">
+          <h3 class="text-base font-semibold text-white">Core Skills</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">Network Configuration</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">SIEM Monitoring &amp; Log Analysis</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">Vulnerability Assessment &amp; Management</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">Network Traffic Analysis</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">Incident Triage &amp; Technical Support</span>
+          </div>
+        </div>
+
+        <!-- Tools & Platforms Card -->
+        <div class="rounded-2xl border border-zinc-800 bg-card p-6 space-y-4">
+          <h3 class="text-base font-semibold text-white">Tools &amp; Platforms</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">Wireshark</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">Splunk</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">Burp Suite</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">OWASP ZAP</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">Nmap</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">Metasploit</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">Kali Linux</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">Node.js</span>
+            <span class="rounded-lg border border-zinc-800 bg-canvas px-3 py-1.5 text-xs font-medium text-zinc-300">Supabase</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Education & Certifications -->
+    <section id="education" class="space-y-6 pt-4 border-t border-zinc-800/80">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-white">Education &amp; Certifications</h2>
+        <p class="text-sm text-zinc-400 mt-1">Academic background and professional training</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Degree -->
+        <div class="rounded-2xl border border-zinc-800 bg-card p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <span class="text-xs font-medium text-emerald-400">SEP 2022 &ndash; JUNE 2026</span>
+            <h3 class="text-base font-semibold text-white mt-1.5">Bachelor of Science in Computer Science</h3>
+            <p class="text-sm text-zinc-400 mt-1">Dedan Kimathi University of Technology</p>
+          </div>
+        </div>
+
+        <!-- Cyber Shujaa -->
+        <div class="rounded-2xl border border-zinc-800 bg-card p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <span class="text-xs font-medium text-emerald-400">SEP 2026 &ndash; NOV 2026</span>
+            <h3 class="text-base font-semibold text-white mt-1.5">Ethical Hacking &amp; Security Analyst</h3>
+            <p class="text-sm text-zinc-400 mt-1">Cyber Shujaa</p>
+          </div>
+        </div>
+
+        <!-- Cisco CCNA -->
+        <div class="rounded-2xl border border-zinc-800 bg-card p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <span class="text-xs font-medium text-emerald-400">JULY 2026 &ndash; JAN 2027</span>
+            <h3 class="text-base font-semibold text-white mt-1.5">CCNA</h3>
+            <p class="text-sm text-zinc-400 mt-1">Cisco Networking Academy</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact & Footer -->
+    <footer id="contact" class="pt-8 border-t border-zinc-800/80 space-y-6">
+      <div class="rounded-2xl border border-zinc-800 bg-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div class="space-y-1.5">
+          <h2 class="text-xl font-bold text-white">Get in Touch</h2>
+          <p class="text-sm text-zinc-400">
+            Open to Security Analyst, Penetration Testing, and IT Infrastructure roles.
+          </p>
+          <p class="text-xs text-zinc-500 pt-1">
+            References available upon request.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2.5 text-sm">
+          <div class="flex items-center gap-2">
+            <a href="mailto:cnoroge@gmail.com" class="font-medium text-zinc-200 hover:text-emerald-400 transition">
+              cnoroge@gmail.com
             </a>
-            <a href="https://github.com/Collins-Njoroge" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-medium px-5 py-2.5 rounded-lg transition-all">
-                <i data-lucide="github" class="w-4 h-4"></i> GitHub Profile
+            <button
+              type="button"
+              onclick="copyEmail()"
+              class="rounded-md border border-zinc-700 bg-canvas px-2 py-0.5 text-xs text-zinc-400 hover:text-white transition"
+            >
+              Copy
+            </button>
+          </div>
+
+          <a href="tel:+254727615408" class="font-medium text-zinc-200 hover:text-emerald-400 transition">
+            +254 727 615408
+          </a>
+
+          <div class="flex items-center gap-4 pt-1 text-xs font-medium text-zinc-400">
+            <a href="https://www.linkedin.com/in/collins-njoroge-njenga/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">
+              LinkedIn &nearr;
             </a>
-            <div class="inline-flex items-center gap-2 text-slate-400 px-5 py-2.5 text-sm">
-                <i data-lucide="phone" class="w-4 h-4 text-cyan-400"></i> 0727615408
-            </div>
+            <a href="https://github.com/cnoroge-coder/hidps-backend" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">
+              GitHub &nearr;
+            </a>
+          </div>
         </div>
-    </section>
+      </div>
 
-    <hr class="border-slate-900 max-w-5xl mx-auto px-4">
-
-    <section id="experience" class="max-w-5xl mx-auto px-4 py-16 md:py-24">
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-12 flex items-center gap-3">
-            <i data-lucide="briefcase" class="text-cyan-400 w-6 h-6"></i> Professional Experience
-        </h2>
-        <div class="relative border-l-2 border-slate-800 pl-6 ml-3 space-y-12">
-            <div class="relative">
-                <span class="absolute -left-[31px] top-1 bg-cyan-500 w-4 h-4 rounded-full border-4 border-slate-950"></span>
-                <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
-                    <div>
-                        <h3 class="text-xl font-bold text-slate-200">IT Attachment</h3>
-                        <p class="text-cyan-400 font-medium text-sm">Media Council of Kenya</p>
-                    </div>
-                    <div class="text-right">
-                        <span class="text-xs font-mono bg-slate-900 text-slate-400 px-2.5 py-1 rounded-md border border-slate-800">Feb 2025 – Apr 2025</span>
-                        <p class="text-xs text-slate-500 mt-1">Nairobi, Kenya</p>
-                    </div>
-                </div>
-                <ul class="text-slate-400 space-y-2 mt-4 list-disc list-outside pl-4 text-sm md:text-base leading-relaxed">
-                    <li>Optimized Local Area Network (LAN) configurations to enhance office connectivity and strengthen underlying security frameworks.</li>
-                    <li>Delivered first-line technical support for hardware and software systems, systematically minimizing workflow downtime and sustaining staff productivity.</li>
-                    <li>Implemented foundational security protocols and supported active network monitoring to proactively safeguard organizational system integrity.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <hr class="border-slate-900 max-w-5xl mx-auto px-4">
-
-    <section id="projects" class="max-w-5xl mx-auto px-4 py-16 md:py-24">
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-12 flex items-center gap-3">
-            <i data-lucide="code-2" class="text-cyan-400 w-6 h-6"></i> Core Security Projects
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-6 flex flex-col justify-between hover:border-slate-700 transition-colors group">
-                <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <h3 class="text-lg font-bold text-slate-200 group-hover:text-cyan-400 transition-colors">Linux Host-based Intrusion Detection System (HIDS)</h3>
-                        <span class="text-xs font-medium text-emerald-400 bg-emerald-950/50 border border-emerald-900/50 px-2 py-0.5 rounded-full">Ongoing</span>
-                    </div>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                        Designed and developed a programmatic server security tool utilizing custom Shell scripting to actively monitor critical system files for unauthorized modifications.
-                    </p>
-                    <ul class="text-slate-400 text-xs space-y-1.5 list-disc pl-4 mb-6">
-                        <li>Integrated automated alert parsing rules to catch suspicious activity like brute-force failed SSH login attempts.</li>
-                        <li>Utilized automated cron workflows for scheduled system integrity verification across the root file architecture.</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 mb-6">
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Linux</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Bash / Shell</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Automation</span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-4 gap-y-2 pt-3 border-t border-slate-800/60">
-                        <a href="https://hidp-frontend.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Demo
-                        </a>
-                        <a href="https://github.com/cnoroge-coder/hidps-frontend" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors">
-                            <i data-lucide="github" class="w-3.5 h-3.5"></i> Frontend
-                        </a>
-                        <a href="https://github.com/cnoroge-coder/hidps-backend" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors">
-                            <i data-lucide="github" class="w-3.5 h-3.5"></i> Backend
-                        </a>
-                        <a href="https://github.com/EcclahNdege/hidps-agent" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors">
-                            <i data-lucide="github" class="w-3.5 h-3.5"></i> Agent
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-6 flex flex-col justify-between hover:border-slate-700 transition-colors group">
-                <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <h3 class="text-lg font-bold text-slate-200 group-hover:text-cyan-400 transition-colors">Perfect Root CTF — Digital Forensics</h3>
-                        <span class="text-xs font-medium text-cyan-400 bg-cyan-950/50 border border-cyan-900/50 px-2 py-0.5 rounded-full">Completed</span>
-                    </div>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                        Collaborated within high-pressure technical teams to analyze threat vectors and solve complex cybersecurity infrastructure challenges in a competitive gamified ecosystem.
-                    </p>
-                    <ul class="text-slate-400 text-xs space-y-1.5 list-disc pl-4 mb-6">
-                        <li>Utilized industry-standard network tools to parse disk artifacts, file metadata, and malicious packet structures.</li>
-                        <li>Conducted digital forensic tracking to successfully isolate indicators of compromise (IOCs) and recover critical flags.</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 mb-6">
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Forensics</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Log Analysis</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Incident Response</span>
-                    </div>
-                    <div class="pt-3 border-t border-slate-800/60 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <span class="text-slate-500 text-xs italic">Team Challenge Simulation</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <hr class="border-slate-900 max-w-5xl mx-auto px-4">
-
-    <!-- Write-ups Section -->
-    <section id="writeups" class="max-w-5xl mx-auto px-4 py-16 md:py-24">
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-12 flex items-center gap-3">
-            <i data-lucide="file-text" class="text-cyan-400 w-6 h-6"></i> Lab Write-ups & Security Reports
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-6 flex flex-col justify-between hover:border-slate-700 transition-colors group">
-                <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <h3 class="text-lg font-bold text-slate-200 group-hover:text-cyan-400 transition-colors">Basic Pentesting — TryHackMe</h3>
-                        <span class="text-xs font-medium text-cyan-400 bg-cyan-950/50 border border-cyan-900/50 px-2 py-0.5 rounded-full">Walkthrough</span>
-                    </div>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                        End-to-end security assessment covering SMB enumeration, web path brute-forcing, targeted SSH authentication cracking, and Linux user privilege escalation via RSA key extraction.
-                    </p>
-                    <ul class="text-slate-400 text-xs space-y-1.5 list-disc pl-4 mb-6">
-                        <li>Discovered hidden web paths (<code class="text-cyan-300 font-mono">/development/</code>) via <code class="text-cyan-300 font-mono">dirsearch</code> and SMB shares using <code class="text-cyan-300 font-mono">smbclient</code>.</li>
-                        <li>Brute-forced SSH login credentials using Hydra and <code class="text-cyan-300 font-mono">rockyou.txt</code> for initial shell access.</li>
-                        <li>Extracted encrypted SSH private keys and cracked passphrases using John the Ripper to obtain user flags.</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 mb-6">
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Dirsearch</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Hydra</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">John the Ripper</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">PrivEsc</span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-4 gap-y-2 pt-3 border-t border-slate-800/60">
-                        <a href="./basic-pentesting.pdf" download="Basic_Pentesting_Writeup.pdf" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
-                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Download PDF
-                        </a>
-                        <a href="https://tryhackme.com/r/room/basicpentestingjt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Target Room
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Blue Lab (TryHackMe - Blue) -->
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-6 flex flex-col justify-between hover:border-slate-700 transition-colors group">
-                <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <h3 class="text-lg font-bold text-slate-200 group-hover:text-cyan-400 transition-colors">Blue — TryHackMe</h3>
-                        <span class="text-xs font-medium text-cyan-400 bg-cyan-950/50 border border-cyan-900/50 px-2 py-0.5 rounded-full">Walkthrough</span>
-                    </div>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                        Exploitation of an unpatched Windows machine vulnerable to EternalBlue (MS17-010), demonstrating initial access, privilege escalation, hash dumping, and post-exploitation persistence.
-                    </p>
-                    <ul class="text-slate-400 text-xs space-y-1.5 list-disc pl-4 mb-6">
-                        <li>Scanned target system using <code class="text-cyan-300 font-mono">Nmap</code> scripts to identify open SMB ports and verify MS17-010 vulnerability status.</li>
-                        <li>Gained SYSTEM privilege using Metasploit's <code class="text-cyan-300 font-mono">ms17_010_eternalblue</code> exploit module and upgraded shell to Meterpreter.</li>
-                        <li>Extracted SAM database hashes via <code class="text-cyan-300 font-mono">hashdump</code> and systematically retrieved user, system, and root flags across the system.</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 mb-6">
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Nmap</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">Metasploit</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">EternalBlue</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded border border-slate-800">PrivEsc</span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-4 gap-y-2 pt-3 border-t border-slate-800/60">
-                        <a href="./blue-room.pdf" download="Blue_Room_Writeup.pdf" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
-                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Download PDF
-                        </a>
-                        <a href="https://tryhackme.com/room/blue" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Target Room
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <hr class="border-slate-900 max-w-5xl mx-auto px-4">
-
-    <section id="skills" class="max-w-5xl mx-auto px-4 py-16 md:py-24">
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-12 flex items-center gap-3">
-            <i data-lucide="shield-check" class="text-cyan-400 w-6 h-6"></i> Technical Domain Skills
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-slate-900/20 border border-slate-900 rounded-xl p-6">
-                <h3 class="text-sm font-semibold tracking-wider uppercase text-cyan-400 mb-4 flex items-center gap-2">
-                    <i data-lucide="network" class="w-4 h-4"></i> Networking & Infrastructure
-                </h3>
-                <div class="flex flex-wrap gap-2">
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">TCP/IP Core Architecture</span>
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">LAN Optimization</span>
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">Network Monitoring</span>
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">Linux Server Admin</span>
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">System Log Management</span>
-                </div>
-            </div>
-            <div class="bg-slate-900/20 border border-slate-900 rounded-xl p-6">
-                <h3 class="text-sm font-semibold tracking-wider uppercase text-cyan-400 mb-4 flex items-center gap-2">
-                    <i data-lucide="terminal" class="w-4 h-4"></i> Automation & Security
-                </h3>
-                <div class="flex flex-wrap gap-2">
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">Intrusion Detection (HIDS)</span>
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">Digital Forensics</span>
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">Threat Assessment</span>
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">Python Programming</span>
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">Bash Shell Scripting</span>
-                </div>
-            </div>
-            <div class="bg-slate-900/20 border border-slate-900 rounded-xl p-6">
-                <h3 class="text-sm font-semibold tracking-wider uppercase text-cyan-400 mb-4 flex items-center gap-2">
-                    <i data-lucide="layers" class="w-4 h-4"></i> Methodologies & Ops
-                </h3>
-                <div class="flex flex-wrap gap-2">
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">Incident Root-Cause Analysis</span>
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">Vulnerability Assessment</span>
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">Indicators of Compromise (IOC)</span>
-                    <span class="bg-slate-900 text-slate-300 text-sm px-3 py-1 rounded-lg border border-slate-800/60">IT Systems Support</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <hr class="border-slate-900 max-w-5xl mx-auto px-4">
-
-    <section id="certifications" class="max-w-5xl mx-auto px-4 py-16 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-12">
-        <div>
-            <h2 class="text-2xl font-bold tracking-tight mb-8 flex items-center gap-3">
-                <i data-lucide="award" class="text-cyan-400 w-5 h-5"></i> Certifications
-            </h2>
-            <div class="space-y-4">
-                <div class="p-4 bg-slate-900/30 rounded-xl border border-slate-900 flex justify-between items-center">
-                    <div>
-                        <h4 class="font-bold text-slate-200">CCNA (Routing & Switching)</h4>
-                        <p class="text-xs text-slate-400 mt-0.5">Cisco Systems</p>
-                    </div>
-                    <span class="text-xs font-semibold text-cyan-400 bg-cyan-950/40 px-2.5 py-1 rounded border border-cyan-900/50">In Progress</span>
-                </div>
-                <div class="p-4 bg-slate-900/30 rounded-xl border border-slate-900 flex justify-between items-center">
-                    <div>
-                        <h4 class="font-bold text-slate-200">Certified Ethical Hacker (CEH)</h4>
-                        <p class="text-xs text-slate-400 mt-0.5">CyberShujaa</p>
-                    </div>
-                    <span class="text-xs font-mono text-slate-500">2026</span>
-                </div>
-            </div>
-        </div>
-
-        <div>
-            <h2 class="text-2xl font-bold tracking-tight mb-8 flex items-center gap-3">
-                <i data-lucide="graduation-cap" class="text-cyan-400 w-5 h-5"></i> Education
-            </h2>
-            <div class="p-4 bg-slate-900/30 rounded-xl border border-slate-900">
-                <div class="flex justify-between items-start gap-2 mb-2">
-                    <h4 class="font-bold text-slate-200">Bsc. Computer Science</h4>
-                    <span class="text-xs font-mono bg-slate-900 text-slate-400 px-2 py-0.5 rounded border border-slate-800">2022 - 2026</span>
-                </div>
-                <p class="text-sm text-cyan-400 font-medium">Dedan Kimathi University of Technology (DeKUT)</p>
-                <p class="text-xs text-slate-400 mt-2">Specialization track focused on Network Security protocols, threat architecture, and data communications engineering.</p>
-            </div>
-        </div>
-    </section>
-
-    <footer class="border-t border-slate-900 bg-slate-950 text-slate-500 text-xs py-8">
-        <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p>&copy; 2026 Collins Njoroge. Built clean via web standards.</p>
-            <div class="flex gap-4">
-                <a href="mailto:cnoroge@gmail.com" class="hover:text-cyan-400">Email</a>
-                <a href="https://github.com/Collins-Njoroge" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400">GitHub</a>
-            </div>
-        </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 pb-6">
+        <p>&copy; <span id="year"></span> Collins Njoroge. All rights reserved.</p>
+        <p>CEH &bull; CCNA &bull; SOC</p>
+      </div>
     </footer>
 
-    <script>
-        lucide.createIcons();
-    </script>
+  </main>
+
+  <script>
+    // Set current copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile navigation toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Copy email helper
+    function copyEmail() {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'cnoroge@gmail.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+  </script>
 </body>
 </html>
